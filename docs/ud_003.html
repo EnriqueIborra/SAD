@@ -147,6 +147,8 @@
       </section>
 
 
+      
+
 
       <section id="zriesgo">
         <h2> Zonas de riesgo en una LAN</h2>
@@ -227,6 +229,10 @@
 
       </section>
 
+
+
+
+
       <section id="protocolos">
         <img src="imgs/ssh-bg.png" alt="ssh" width="30%" class="imatge-dreta"> 
         <h2> Protocolos seguros de comunicación</h2>
@@ -268,7 +274,63 @@
                   <li> WEP: Antiguo y muy inseguro hoy en dia. No se recomenda su uso</li>
               </ol>
 
+              <h3>Cifrados poscuánticos</h3>
+              <p>Los algoritmos principales que ya se están implementando para reemplazar a RSA y curvas elípticas (ECC) 
+                son los estándares poscuánticos aprobados por el NIST (ML-KEM, ML-DSA y SLH-DSA), los cuales ya 
+                funcionan en navegadores y aplicaciones de mensajería.</p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Estándar NIST</th>
+                    <th>Nombre original</th>
+                    <th>Función</th>
+                    <th>Base matemática</th>
+                    <th>Dónde se usa hoy</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>ML-KEM</strong> (FIPS 203)</td>
+                    <td>CRYSTALS-Kyber</td>
+                    <td>Intercambio de claves (cifrado)</td>
+                    <td>Retículos (<em>Lattices</em>)</td>
+                    <td>Chrome, Firefox, Cloudflare, Signal, iMessage</td>
+                  </tr>
+                  <tr>
+                    <td><strong>ML-DSA</strong> (FIPS 204)</td>
+                    <td>CRYSTALS-Dilithium</td>
+                    <td>Firmas digitales</td>
+                    <td>Retículos (<em>Lattices</em>)</td>
+                    <td>Certificados TLS, autenticación de software</td>
+                  </tr>
+                  <tr>
+                    <td><strong>SLH-DSA</strong> (FIPS 205)</td>
+                    <td>SPHINCS+</td>
+                    <td>Firmas digitales (respaldo)</td>
+                    <td>Funciones <em>hash</em></td>
+                    <td>Infraestructura crítica (como alternativa sin retículos)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>FN-DSA</strong> (FIPS 206)</td>
+                    <td>FALCON</td>
+                    <td>Firmas digitales compactas</td>
+                    <td>Retículos (<em>Lattices</em>)</td>
+                    <td>Entornos con poco ancho de banda o IoT</td>
+                  </tr>
+                </tbody>
+              </table>
+               <p> <a href="https://pq.cloudflareresearch.com/">Comprobar aquí </a> si tu navegador usa algoritmos post-quantum ( <code>X25519MLKEM768</code> )  </p>
+              
+              <p>Cómo comprobar si tu conexión SSH ya es poscuántica</p>
+              <pre>ssh -v usuario@ip_del_servidor 2>&1 | grep "kex: algorithm:"</pre>
+              <p>Si en el resultado ves  <code>kex: algorithm: mlkem768x25519-sha256 o sntrup761x25519-sha512</code>, 
+                todo el tráfico de tu sesión SSH ya viaja protegido frente al ataque «cosechar ahora, descifrar después».</p>
+
       </section>
+
+
+
+
 
       <section id="vpn">
         <h2> VPN</h2>
@@ -395,10 +457,37 @@
         <ul>
           <li>OpenVPN. Habitualmente UDP 1194. VPN basada en TLS.</li>
           <li>WireGuard. Habitualmente UDP 51820. VPN moderna con criptografía integrada.</li>
-          <li>Otros ....</li>
+          <li>IPsec/IKEv2. Habitualmente UDP 500 (para la negociación inicial de claves IKE) y UDP 4500 (para el tráfico cifrado y NAT Traversal, cuando hay un router de por medio).</li>
         </ul>
   
+        <h3>Algoritmos Poscuánticos</h3>
+        <p>Al igual que ocurre en los navegadores web y en SSH, casi todas las VPN aplican un enfoque híbrido
+           para el intercambio de claves (combinando curvas clásicas como X25519 con algoritmos
+            poscuánticos como ML-KEM o Classic McEliece)</p>
+          <table>
+            <tr>
+              <th> Protocolo VPN </th>
+              <th> 	Cómo funciona </th>
+            </tr>
+            <tr>
+              <td>OpenVPN</td>
+              <td>Utiliza TLS 1.3 para el canal de control y negocia automáticamente el grupo híbrido X25519MLKEM768 si tanto el cliente como el servidor están actualizados.</td>
+            </tr>
+            <tr>
+              <td>WireGuard</td>
+              <td>WireGuard usa un diseño fijo basado en X25519 que no negocia algoritmos. Para hacerlo poscuántico se usa Rosenpass, un demonio paralelo que negocia claves con ML-KEM y Classic McEliece y las inyecta periódicamente en el campo Pre-Shared Key (PSK) de WireGuard.</td>
+            </tr>
+            <tr>
+              <td>IPsec / IKEv2</td>
+              <td>Permite encadenar múltiples intercambios de claves (IKE_INTERMEDIATE), combinando Diffie-Hellman clásico con ML-KEM-768. Ya está disponible en soluciones como strongSwan, FortiGate, Palo Alto, Cisco y Cloudflare.</td>
+            </tr>
+
+
+          </table>
+            
       </section>
+
+
 
 
 
@@ -617,15 +706,19 @@
         <h3> Ejemplo real: autenticación delegada (ejemplo:google)</h3>
         <h4> Tecnologías que usa</h4>
         <p>OAuth 2.0: ,      OpenID Connect (OIDC): </p>
-
-        <hr><h2>Configurar pasarela con un serv remoto autenticacion</h2>
+  
+        <!--      <hr><h2>Configurar pasarela con un serv remoto autenticacion</h2> -->
       </section>
+
+
 <!-- 
 <section id="practica">
    <h1>Practica1</h1>
     <h1>Practica2</h1>
     <h1>Practica3</h1>
 </section>  -->
+
+
 
      <section id="altres-recursos">
       <hr><h2 id="quizz_title">Comprueba tu progreso...</h2>
