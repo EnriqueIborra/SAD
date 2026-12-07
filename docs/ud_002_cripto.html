@@ -258,7 +258,9 @@
   <div class="sidebar">
     <a href="#firma-digital">Hash y Firma Digital</a>
     <a href="#cert-digital">Certificado Digital y PKI</a>
-
+    <a href="#cuantica">Criptografia cuantica</a>
+    <a href="#poscuantica">Criptografia poscuantica</a>
+     <!-- <a href="#altres-recursos">Comprueba tu progreso</a> --> 
   </div>
 
   <div style="width: 100%;">
@@ -304,16 +306,16 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAr...
        <hr><h3>Como se codifica en BASE64</h3>
           <p>Un ordenador almacena la información en bytes (8 bits). Base64 toma esos bytes y los transforma en grupos de 6 bits</p>
           <p>Cada grupo puede tomar un valor entre 0 y 63. Cada valor se asocia a un caracter. (tabla Base64)</p>
-<div style="max-width: 100%; overflow-x: auto;">
-    <table style="width: max-content; border-collapse: collapse;">
-      <tr>  <th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th><th>20</th><th>21</th><th>22</th><th>23</th><th>24</th><th>25</th></tr>
-      <tr>  <td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td><td>Q</td><td>R</td><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td></tr>
-      <tr>  <th>26</th><th>27</th><th>28</th><th>29</th><th>30</th><th>31</th><th>32</th><th>33</th><th>34</th><th>35</th><th>36</th><th>37</th><th>38</th><th>39</th><th>40</th><th>41</th><th>42</th><th>43</th><th>44</th><th>45</th><th>46</th><th>47</th><th>48</th><th>49</th><th>50</th><th>51</th></tr>
-      <tr>  <td>a</td><td>b</td><td>c</td><td>d</td><td>e</td><td>f</td><td>g</td><td>h</td><td>i</td><td>j</td><td>k</td><td>l</td><td>m</td><td>n</td><td>o</td><td>p</td><td>q</td><td>r</td><td>s</td><td>t</td><td>u</td><td>v</td><td>w</td><td>x</td><td>y</td><td>z</td></tr>
-      <tr>  <th>52</th><th>53</th><th>54</th><th>55</th><th>56</th><th>57</th><th>58</th><th>59</th><th>60</th><th>61</th><th>62</th><th>63</th></tr>
-      <tr>  <td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>+</td><td>/</td></tr>         
-    </table>
-</div>
+     <div style="max-width: 100%; overflow-x: auto;">
+      <table style="width: max-content; border-collapse: collapse;">
+        <tr>    <th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th>    <th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th>    <th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th>    <th>18</th><th>19</th><th>20</th><th>21</th>   </tr>
+        <tr>    <td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td>    <td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td>    <td>M</td><td>N</td><td>O</td><td>P</td><td>Q</td><td>R</td>    <td>S</td><td>T</td><td>U</td><td>V</td>  </tr>
+        <tr>    <th>22</th><th>23</th><th>24</th><th>25</th><th>26</th><th>27</th>    <th>28</th><th>29</th><th>30</th><th>31</th><th>32</th><th>33</th>    <th>34</th><th>35</th><th>36</th><th>37</th><th>38</th><th>39</th>    <th>40</th><th>41</th><th>42</th><th>43</th>  </tr>
+        <tr>    <td>W</td><td>X</td><td>Y</td><td>Z</td><td>a</td><td>b</td>    <td>c</td><td>d</td><td>e</td><td>f</td><td>g</td><td>h</td>    <td>i</td><td>j</td><td>k</td><td>l</td><td>m</td><td>n</td>    <td>o</td><td>p</td><td>q</td><td>r</td>  </tr>
+        <tr>    <th>44</th><th>45</th><th>46</th><th>47</th><th>48</th><th>49</th>    <th>50</th><th>51</th><th>52</th><th>53</th><th>54</th><th>55</th>    <th>56</th><th>57</th><th>58</th><th>59</th><th>60</th><th>61</th>    <th>62</th><th>63</th>  </tr>
+        <tr>    <td>s</td><td>t</td><td>u</td><td>v</td><td>w</td><td>x</td>    <td>y</td><td>z</td><td>0</td><td>1</td><td>2</td><td>3</td>    <td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td>    <td>+</td><td>/</td>  </tr>
+      </table>
+    </div>
 
 <!--  amb redimensionament
 <table style="
@@ -621,6 +623,619 @@ ISBN; códigos EAN.</p>
       </section>      
 
 
+<section id="cuantica">
+
+<h1>Criptografía cuántica</h1>
+
+<p>La <strong>criptografía cuántica</strong> es una rama de la criptografía que utiliza principios de la física cuántica para proteger las comunicaciones y garantizar determinadas propiedades de seguridad.</p>
+
+<p>Su aplicación más conocida es la <strong>distribución cuántica de claves</strong> (QKD, <em>Quantum Key Distribution</em>), que permite que dos interlocutores compartan una clave criptográfica de manera que puedan detectar si un tercero ha intentado interceptar la comunicación.</p>
+
+<div class="alert">
+    <strong>Importante:</strong> la criptografía cuántica no consiste necesariamente en cifrar los mensajes mediante ordenadores cuánticos. Su principal aplicación es utilizar fenómenos de la mecánica cuántica para establecer claves criptográficas de manera segura.
+</div>
+
+<h2>1. Fundamentos de la criptografía cuántica</h2>
+
+<p>La criptografía cuántica se basa en algunas propiedades fundamentales de la mecánica cuántica:</p>
+
+<h3>1.1. Superposición cuántica</h3>
+
+<p>Una partícula cuántica, como un fotón, puede encontrarse en una combinación de varios estados posibles antes de realizar una medición.</p>
+
+<p>Por ejemplo, un cúbit (<em>qubit</em>) puede representar una superposición de los estados 0 y 1. A diferencia de un bit clásico, que tiene un valor definido (0 o 1), un cúbit puede encontrarse en una combinación de ambos estados.</p>
+
+<h3>1.2. Principio de incertidumbre de Heisenberg</h3>
+
+<p>Establece que existen propiedades físicas que no pueden conocerse simultáneamente con precisión arbitraria.</p>
+
+<p>En criptografía cuántica tiene especial importancia porque medir un estado cuántico utilizando una base de medida inadecuada puede alterar el estado de la partícula.</p>
+
+<p>Esta propiedad permite detectar posibles intentos de interceptación.</p>
+
+<h3>1.3. Teorema de no clonación cuántica</h3>
+
+<p>El <strong>teorema de no clonación</strong> establece que no es posible crear una copia perfecta de un estado cuántico desconocido.</p>
+
+<p>Por tanto, un atacante no puede copiar libremente los fotones que transportan información para analizarlos posteriormente sin afectar al sistema.</p>
+
+<h2>2. Distribución cuántica de claves (QKD)</h2>
+
+<p>La distribución cuántica de claves es la principal aplicación práctica de la criptografía cuántica.</p>
+
+<p>Su objetivo es permitir que dos usuarios, tradicionalmente denominados <strong>Alice</strong> y <strong>Bob</strong>, generen y compartan una clave secreta utilizando un canal cuántico.</p>
+
+<p>Un posible atacante, denominado <strong>Eve</strong>, puede intentar interceptar la comunicación.</p>
+
+<p>Uno de los protocolos más conocidos es <strong>BB84</strong>, propuesto por Charles Bennett y Gilles Brassard en 1984.</p>
+
+<h3>2.1. Funcionamiento del protocolo BB84</h3>
+
+<p>El protocolo utiliza fotones para transmitir información mediante diferentes estados de polarización.</p>
+
+<p>Se utilizan dos bases de medida:</p>
+
+<ul>
+    <li><strong>Base rectilínea (+):</strong> polarización horizontal (0°) y vertical (90°).</li>
+    <li><strong>Base diagonal (×):</strong> polarización diagonal (45°) y antidiagonal (135°).</li>
+</ul>
+
+<table>
+    <thead>
+        <tr>
+            <th>Bit</th>
+            <th>Base rectilínea (+)</th>
+            <th>Base diagonal (×)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>0</td>
+            <td>Horizontal (0°)</td>
+            <td>Diagonal (45°)</td>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>Vertical (90°)</td>
+            <td>Antidiagonal (135°)</td>
+        </tr>
+    </tbody>
+</table>
+
+<p>El funcionamiento se divide en varias fases:</p>
+
+<h4>1. Generación y envío de fotones</h4>
+
+<p>Alice genera dos secuencias aleatorias:</p>
+
+<ul>
+    <li>Una secuencia de bits que quiere utilizar para construir la clave.</li>
+    <li>Una secuencia que determina qué base de polarización utilizará para cada fotón.</li>
+</ul>
+
+<p>Alice envía los fotones a Bob a través de un canal cuántico, normalmente fibra óptica o un enlace de espacio libre.</p>
+
+<h4>2. Medición de los fotones</h4>
+
+<p>Bob recibe los fotones y elige aleatoriamente una de las dos bases para medir cada uno.</p>
+
+<ul>
+    <li>Si utiliza la misma base que Alice, obtiene el bit correcto en condiciones ideales.</li>
+    <li>Si utiliza una base diferente, el resultado es aleatorio (0 o 1).</li>
+</ul>
+
+<h4>3. Comparación de las bases</h4>
+
+<p>Una vez terminada la transmisión, Alice y Bob se comunican mediante un canal clásico público.</p>
+
+<p>Cada uno comunica qué bases ha utilizado, pero no revela los valores de los bits.</p>
+
+<p>Descartan las posiciones en las que han utilizado bases diferentes y conservan únicamente aquellas en las que han coincidido. De esta manera, obtienen una secuencia común de bits denominada <em>clave filtrada</em> (<em>sifted key</em>).</p>
+
+<h4>4. Detección de posibles interceptaciones</h4>
+
+<p>Alice y Bob seleccionan una parte de los bits obtenidos y comparan sus valores para calcular la tasa de errores.</p>
+
+<p>Si Eve intenta interceptar los fotones, medirlos y reenviarlos a Bob, puede introducir errores en la comunicación.</p>
+
+<p>Por ejemplo, si Eve elige una base incorrecta, puede alterar el estado de polarización del fotón. Cuando Bob lo mida, tendrá posibilidades de obtener un resultado diferente al que esperaba Alice.</p>
+
+<div class="tips">
+    <strong>Ejemplo:</strong> en un ataque sencillo de interceptación y reenvío, en el que Eve elige aleatoriamente entre las dos bases, se produce una tasa de error del 25 % entre los bits que Alice y Bob conservan.
+</div>
+
+<p>Si detectan una tasa de errores superior al umbral de seguridad establecido, descartan la clave y repiten el procedimiento.</p>
+
+<h4>5. Generación de la clave definitiva</h4>
+
+<p>Si la tasa de errores es aceptable, realizan dos operaciones adicionales:</p>
+
+<ul>
+    <li><strong>Corrección de errores:</strong> corrigen las diferencias que puedan existir entre sus secuencias de bits.</li>
+    <li><strong>Amplificación de privacidad:</strong> aplican técnicas matemáticas para reducir la posible información que un atacante haya podido obtener.</li>
+</ul>
+
+<p>Finalmente, Alice y Bob disponen de una clave secreta compartida que pueden utilizar en algoritmos de cifrado simétrico, como AES.</p>
+
+<h2>3. ¿Por qué es segura la distribución cuántica de claves?</h2>
+
+<p>La seguridad de QKD se fundamenta en que los estados cuánticos utilizados para transmitir la información no pueden copiarse perfectamente si son desconocidos.</p>
+
+<p>Además, la medición de determinados estados cuánticos puede introducir alteraciones detectables.</p>
+
+<p>Por tanto, a diferencia de los sistemas tradicionales de intercambio de claves, la seguridad no depende exclusivamente de la dificultad matemática de resolver un problema.</p>
+
+<div class="alert">
+    <strong>Importante:</strong> esto no significa que cualquier intento de interceptación se detecte siempre de forma individual. La detección se realiza mediante el análisis estadístico de los errores y depende de que se cumplan las condiciones de seguridad del protocolo y de los dispositivos utilizados.
+</div>
+
+<p>También hay que tener en cuenta que QKD necesita un <strong>canal clásico autenticado</strong> para evitar ataques de intermediario (<em>Man-in-the-Middle</em>). La distribución cuántica de claves, por sí sola, no garantiza la identidad de los interlocutores.</p>
+
+<h2>4. Ventajas y limitaciones</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Ventajas</th>
+            <th>Limitaciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Permite detectar estadísticamente determinados intentos de interceptación.</td>
+            <td>Requiere dispositivos ópticos y detectores especializados.</td>
+        </tr>
+        <tr>
+            <td>Su seguridad puede fundamentarse en principios físicos, no únicamente matemáticos.</td>
+            <td>La distancia de transmisión está limitada por las pérdidas y el ruido del canal.</td>
+        </tr>
+        <tr>
+            <td>No depende de que un atacante tenga poca capacidad de cálculo.</td>
+            <td>Su instalación y mantenimiento son costosos.</td>
+        </tr>
+        <tr>
+            <td>Puede proporcionar claves para algoritmos de cifrado simétrico.</td>
+            <td>No sustituye a todos los mecanismos criptográficos tradicionales.</td>
+        </tr>
+    </tbody>
+</table>
+
+<p>También existen limitaciones relacionadas con la implementación: los detectores, las fuentes de fotones y el propio equipamiento pueden presentar vulnerabilidades que un atacante podría aprovechar.</p>
+
+<h2>5. Aplicaciones de la criptografía cuántica</h2>
+
+<p>Actualmente, su principal aplicación es la distribución segura de claves criptográficas. Algunos escenarios de utilización son:</p>
+
+<ul>
+    <li><strong>Instituciones financieras:</strong> intercambio de claves para proteger comunicaciones y transacciones sensibles.</li>
+    <li><strong>Administraciones públicas:</strong> protección de comunicaciones gubernamentales.</li>
+    <li><strong>Infraestructuras críticas:</strong> protección de enlaces de comunicaciones en sectores como la energía o las telecomunicaciones.</li>
+    <li><strong>Comunicaciones por satélite:</strong> investigación y desarrollo de sistemas de distribución cuántica de claves a grandes distancias.</li>
+</ul>
+
+<p>También se investiga la creación de redes cuánticas que permitan conectar diferentes dispositivos mediante canales de comunicación cuánticos.</p>
+
+<h2>6. Diferencia entre criptografía cuántica y ordenadores cuánticos</h2>
+
+<p>Son dos conceptos relacionados con la física cuántica, pero diferentes:</p>
+
+<ul>
+    <li><strong>Criptografía cuántica:</strong> utiliza propiedades de la mecánica cuántica para proteger las comunicaciones, especialmente mediante la distribución de claves.</li>
+    <li><strong>Computación cuántica:</strong> utiliza cúbits y operaciones cuánticas para procesar información y resolver determinados problemas computacionales.</li>
+</ul>
+
+<div class="tips">
+    Un sistema de distribución cuántica de claves no necesita que los usuarios dispongan de un ordenador cuántico.
+</div>
+
+<h2>7. Resumen</h2>
+
+<div class="definicion">
+    <p><strong>Criptografía cuántica:</strong> utiliza principios de la mecánica cuántica para proteger las comunicaciones.</p>
+
+    <p><strong>Conceptos fundamentales:</strong></p>
+    <ul>
+        <li>Superposición cuántica.</li>
+        <li>Principio de incertidumbre.</li>
+        <li>Teorema de no clonación.</li>
+    </ul>
+
+    <p><strong>Principal aplicación:</strong> distribución cuántica de claves (QKD).</p>
+
+    <p><strong>Protocolo representativo:</strong> BB84 (1984).</p>
+
+    <p><strong>Objetivo:</strong> permitir que dos usuarios compartan una clave secreta y puedan detectar estadísticamente posibles interceptaciones.</p>
+</div>
+
+<h2>8. Diferencia entre criptografía cuántica y poscuántica</h2>
+
+<p>La criptografía cuántica y la criptografía poscuántica son dos tecnologías diferentes, aunque ambas están relacionadas con los desafíos que plantea la computación cuántica.</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Criptografía cuántica</th>
+            <th>Criptografía poscuántica</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Utiliza principios físicos de la mecánica cuántica.</td>
+            <td>Utiliza algoritmos matemáticos clásicos.</td>
+        </tr>
+        <tr>
+            <td>Puede utilizar fotones y dispositivos especializados.</td>
+            <td>Funciona en ordenadores y redes convencionales.</td>
+        </tr>
+        <tr>
+            <td>Su principal aplicación es la distribución cuántica de claves.</td>
+            <td>Busca proteger los sistemas criptográficos frente a ataques realizados con ordenadores cuánticos.</td>
+        </tr>
+    </tbody>
+</table>
+
+
+</section>
+
+
+
+
+
+<section id="poscuantica">
+
+<h1>Criptografía poscuántica</h1>
+
+<p>La <strong>criptografía poscuántica</strong> (PQC, <em>Post-Quantum Cryptography</em>) es el conjunto de algoritmos criptográficos diseñados para resistir los ataques tanto de los ordenadores clásicos como de los futuros ordenadores cuánticos.</p>
+
+<p>Su objetivo es proteger la información y las comunicaciones frente a las nuevas amenazas que puede representar la computación cuántica.</p>
+
+<div class="alert">
+    <strong>Importante:</strong> a diferencia de la criptografía cuántica, la criptografía poscuántica no utiliza fenómenos físicos cuánticos ni necesita ordenadores cuánticos. Se basa en problemas matemáticos que se consideran difíciles de resolver incluso para un ordenador cuántico suficientemente potente.
+</div>
+
+<h2>1. ¿Por qué es necesaria la criptografía poscuántica?</h2>
+
+<p>Gran parte de los sistemas criptográficos actuales utilizan problemas matemáticos cuya resolución resulta muy costosa para los ordenadores convencionales.</p>
+
+<p>Algunos ejemplos son:</p>
+
+<ul>
+    <li><strong>RSA:</strong> se basa en la dificultad de factorizar números enteros grandes.</li>
+    <li><strong>Diffie-Hellman:</strong> se basa en el problema del logaritmo discreto.</li>
+    <li><strong>Criptografía de curva elíptica (ECC):</strong> utiliza problemas matemáticos relacionados con las curvas elípticas.</li>
+</ul>
+
+<p>Estos sistemas se consideran seguros frente a los ordenadores clásicos cuando utilizan tamaños de clave adecuados. Sin embargo, un ordenador cuántico suficientemente potente podría utilizar determinados algoritmos para resolver estos problemas de forma mucho más eficiente.</p>
+
+<h3>1.1. El algoritmo de Shor</h3>
+
+<p>El <strong>algoritmo de Shor</strong> fue desarrollado por Peter Shor en 1994 y constituye una de las principales razones por las que es necesario desarrollar nuevos sistemas criptográficos.</p>
+
+<p>Permite resolver eficientemente dos problemas matemáticos fundamentales:</p>
+
+<ul>
+    <li>La factorización de números enteros grandes, utilizada por RSA.</li>
+    <li>El cálculo del logaritmo discreto, utilizado por Diffie-Hellman y la criptografía de curva elíptica.</li>
+</ul>
+
+<p>Por tanto, un ordenador cuántico suficientemente potente podría comprometer muchos de los mecanismos actuales de intercambio de claves y firma digital.</p>
+
+<h3>1.2. El algoritmo de Grover</h3>
+
+<p>Otro algoritmo importante es el <strong>algoritmo de Grover</strong>, que permite acelerar las búsquedas no estructuradas.</p>
+
+<p>A diferencia del algoritmo de Shor, no rompe directamente RSA o ECC, pero puede reducir la seguridad efectiva de los algoritmos de cifrado simétrico frente a determinados ataques de búsqueda.</p>
+
+<p>Por ejemplo, puede reducir aproximadamente a la mitad el número de bits de seguridad de una clave simétrica.</p>
+
+<p>Por este motivo, algoritmos como AES pueden seguir utilizándose aumentando el tamaño de sus claves cuando sea necesario. Por ejemplo, AES-256 ofrece un margen de seguridad mayor frente a este tipo de ataques.</p>
+
+<h2>2. Principales familias de criptografía poscuántica</h2>
+
+<p>La criptografía poscuántica utiliza diferentes problemas matemáticos que, según el conocimiento actual, resultan difíciles de resolver tanto para ordenadores clásicos como para ordenadores cuánticos.</p>
+
+<p>Entre las principales familias encontramos:</p>
+
+<h3>2.1. Criptografía basada en retículos (<em>lattices</em>)</h3>
+
+<p>Se basa en problemas matemáticos relacionados con estructuras geométricas denominadas <strong>retículos</strong>.</p>
+
+<p>Un retículo es una estructura formada por puntos distribuidos en un espacio multidimensional. Algunos problemas relacionados con la búsqueda de puntos o vectores en estos retículos resultan computacionalmente difíciles.</p>
+
+<p>Esta familia permite construir algoritmos para:</p>
+
+<ul>
+    <li>Establecimiento e intercambio de claves.</li>
+    <li>Firmas digitales.</li>
+</ul>
+
+<p>Es una de las familias que ha conseguido mayor relevancia en los estándares actuales de criptografía poscuántica.</p>
+
+<h3>2.2. Criptografía basada en códigos correctores de errores</h3>
+
+<p>Se basa en la dificultad de resolver determinados problemas relacionados con los códigos correctores de errores.</p>
+
+<p>Estos códigos se utilizan habitualmente en comunicaciones y almacenamiento para detectar y corregir errores en los datos transmitidos.</p>
+
+<p>La criptografía aprovecha la dificultad de ciertos problemas matemáticos relacionados con estos códigos para construir sistemas de establecimiento de claves.</p>
+
+<h3>2.3. Criptografía basada en funciones hash</h3>
+
+<p>Utiliza funciones hash criptográficas como SHA-256 o SHA-3 para construir mecanismos de firma digital.</p>
+
+<p>Las funciones hash transforman datos de cualquier tamaño en una salida de longitud fija.</p>
+
+<p>Su seguridad se basa en propiedades como la resistencia a encontrar dos entradas diferentes que produzcan el mismo resultado (resistencia a colisiones).</p>
+
+<p>Esta familia es especialmente interesante para desarrollar firmas digitales resistentes a ataques cuánticos.</p>
+
+<h3>2.4. Otras familias matemáticas</h3>
+
+<p>También existen otras propuestas basadas en problemas matemáticos diferentes, como los sistemas multivariables o las isogenias de curvas elípticas.</p>
+
+<p>No todas estas propuestas han conseguido superar los procesos de evaluación de seguridad. Por ejemplo, SIKE, un sistema basado en isogenias, fue comprometido mediante un ataque práctico en 2022.</p>
+
+<h2>3. Estándares de criptografía poscuántica</h2>
+
+<p>El <strong>NIST (National Institute of Standards and Technology)</strong>, organismo estadounidense encargado de desarrollar estándares tecnológicos, ha impulsado un proceso internacional para evaluar y seleccionar algoritmos de criptografía poscuántica.</p>
+
+<p>En agosto de 2024 publicó los primeros tres estándares definitivos:</p>
+
+<ul>
+    <li><strong>ML-KEM (FIPS 203):</strong> mecanismo de encapsulación de claves basado en retículos. Procede del algoritmo CRYSTALS-Kyber.</li>
+    <li><strong>ML-DSA (FIPS 204):</strong> algoritmo de firma digital basado en retículos. Procede de CRYSTALS-Dilithium.</li>
+    <li><strong>SLH-DSA (FIPS 205):</strong> algoritmo de firma digital basado en funciones hash. Procede de SPHINCS+.</li>
+</ul>
+
+<h3>3.1. ML-KEM: establecimiento de claves</h3>
+
+<p><strong>ML-KEM</strong> (<em>Module-Lattice-Based Key-Encapsulation Mechanism</em>) permite que dos interlocutores establezcan una clave secreta compartida a través de un canal público.</p>
+
+<p>Se utiliza para establecer claves que posteriormente pueden emplearse en algoritmos de cifrado simétrico, como AES.</p>
+
+<p>Dispone de tres niveles de seguridad:</p>
+
+<ul>
+    <li>ML-KEM-512.</li>
+    <li>ML-KEM-768.</li>
+    <li>ML-KEM-1024.</li>
+</ul>
+
+<h3>3.2. ML-DSA: firmas digitales</h3>
+
+<p><strong>ML-DSA</strong> (<em>Module-Lattice-Based Digital Signature Algorithm</em>) permite generar y verificar firmas digitales resistentes a ataques de ordenadores cuánticos.</p>
+
+<p>Se utiliza para comprobar la autenticidad del emisor de un mensaje y garantizar que la información no ha sido modificada.</p>
+
+<p>Procede del algoritmo CRYSTALS-Dilithium.</p>
+
+<h3>3.3. SLH-DSA: firmas digitales basadas en funciones hash</h3>
+
+<p><strong>SLH-DSA</strong> (<em>Stateless Hash-Based Digital Signature Algorithm</em>) es otro mecanismo de firma digital resistente a ataques cuánticos.</p>
+
+<p>A diferencia de ML-DSA, su seguridad se fundamenta en las propiedades de las funciones hash criptográficas.</p>
+
+<p>Procede del algoritmo SPHINCS+.</p>
+
+<h3>3.4. Otros algoritmos en proceso de estandarización</h3>
+
+<p>El NIST continúa trabajando en nuevos algoritmos para disponer de alternativas adicionales:</p>
+
+<ul>
+    <li><strong>FN-DSA (FIPS 206):</strong> algoritmo de firma digital basado en retículos, derivado de FALCON. Su estandarización se encuentra en desarrollo.</li>
+    <li><strong>HQC:</strong> mecanismo de encapsulación de claves basado en códigos correctores de errores. Fue seleccionado por el NIST en marzo de 2025 para desarrollar un estándar adicional que complemente a ML-KEM. Su estándar definitivo está en desarrollo.</li>
+</ul>
+
+<table>
+    <thead>
+        <tr>
+            <th>Algoritmo</th>
+            <th>Estándar</th>
+            <th>Función</th>
+            <th>Familia</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>ML-KEM</td>
+            <td>FIPS 203</td>
+            <td>Establecimiento de claves</td>
+            <td>Retículos</td>
+        </tr>
+        <tr>
+            <td>ML-DSA</td>
+            <td>FIPS 204</td>
+            <td>Firma digital</td>
+            <td>Retículos</td>
+        </tr>
+        <tr>
+            <td>SLH-DSA</td>
+            <td>FIPS 205</td>
+            <td>Firma digital</td>
+            <td>Funciones hash</td>
+        </tr>
+        <tr>
+            <td>FN-DSA</td>
+            <td>FIPS 206 (en desarrollo)</td>
+            <td>Firma digital</td>
+            <td>Retículos</td>
+        </tr>
+        <tr>
+            <td>HQC</td>
+            <td>Estándar en desarrollo</td>
+            <td>Establecimiento de claves</td>
+            <td>Códigos correctores</td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="tips">
+    <strong>Importante:</strong> ML-KEM no cifra directamente los mensajes. Permite establecer una clave secreta compartida que posteriormente se utiliza con un algoritmo de cifrado simétrico. ML-DSA y SLH-DSA, por su parte, se utilizan para firmas digitales.
+</div>
+
+<h2>4. El problema de «recopilar ahora y descifrar después»</h2>
+
+<p>Una de las amenazas que justifican la implantación de la criptografía poscuántica es conocida como <strong>Harvest Now, Decrypt Later</strong> (recopilar ahora y descifrar después).</p>
+
+<p>Consiste en que un atacante recopila y almacena comunicaciones cifradas actualmente, aunque no pueda descifrarlas, con la intención de hacerlo en el futuro cuando disponga de un ordenador cuántico suficientemente potente.</p>
+
+<p>Esto supone un riesgo especialmente importante para la información que debe permanecer confidencial durante muchos años, como:</p>
+
+<ul>
+    <li>Información médica y datos personales sensibles.</li>
+    <li>Secretos empresariales y propiedad intelectual.</li>
+    <li>Comunicaciones gubernamentales y diplomáticas.</li>
+    <li>Información financiera confidencial.</li>
+</ul>
+
+<div class="alert">
+    <strong>Ejemplo:</strong> un atacante podría almacenar hoy comunicaciones cifradas de una empresa y esperar varios años hasta disponer de tecnología capaz de descifrarlas. Aunque los datos estén protegidos actualmente, podrían quedar expuestos en el futuro.
+</div>
+
+<h2>5. Aplicaciones de la criptografía poscuántica</h2>
+
+<p>La criptografía poscuántica tendrá que incorporarse progresivamente a los sistemas y servicios que utilizan criptografía de clave pública.</p>
+
+<p>Algunos ejemplos son:</p>
+
+<ul>
+    <li><strong>HTTPS y TLS:</strong> protección de las comunicaciones entre navegadores y servidores web.</li>
+    <li><strong>VPN:</strong> establecimiento seguro de claves para proteger las comunicaciones entre redes.</li>
+    <li><strong>Firmas digitales:</strong> firma y verificación de documentos electrónicos.</li>
+    <li><strong>Certificados digitales:</strong> adaptación de las infraestructuras de clave pública (PKI) para utilizar nuevos algoritmos.</li>
+    <li><strong>Actualizaciones de software:</strong> verificación de la autenticidad e integridad de programas y firmware.</li>
+    <li><strong>Almacenamiento de información:</strong> protección de datos confidenciales que deban mantenerse seguros durante largos periodos.</li>
+</ul>
+
+<h2>6. Ventajas y limitaciones</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Ventajas</th>
+            <th>Limitaciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Está diseñada para resistir ataques de ordenadores clásicos y cuánticos.</td>
+            <td>La seguridad de los nuevos algoritmos depende de problemas matemáticos cuya dificultad no está demostrada de forma absoluta.</td>
+        </tr>
+        <tr>
+            <td>Puede utilizarse en ordenadores y redes convencionales.</td>
+            <td>Algunos algoritmos requieren claves, firmas o mensajes de mayor tamaño.</td>
+        </tr>
+        <tr>
+            <td>Permite proteger las comunicaciones frente a futuras amenazas cuánticas.</td>
+            <td>Requiere actualizar protocolos, aplicaciones, bibliotecas y dispositivos.</td>
+        </tr>
+        <tr>
+            <td>Existen estándares internacionales para facilitar su implantación.</td>
+            <td>La migración de los sistemas existentes puede ser compleja y costosa.</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>7. Migración hacia la criptografía poscuántica</h2>
+
+<p>La adopción de la criptografía poscuántica no consiste simplemente en instalar un nuevo algoritmo. Es necesario adaptar progresivamente las infraestructuras y los sistemas que utilizan criptografía.</p>
+
+<p>Entre las principales tareas se encuentran:</p>
+
+<ul>
+    <li>Identificar los sistemas que utilizan algoritmos vulnerables a ataques cuánticos, como RSA y ECC.</li>
+    <li>Actualizar las bibliotecas y los protocolos criptográficos.</li>
+    <li>Adaptar los certificados digitales y las infraestructuras PKI.</li>
+    <li>Comprobar la compatibilidad y el rendimiento de los nuevos algoritmos.</li>
+    <li>Planificar la sustitución progresiva de los mecanismos criptográficos vulnerables.</li>
+</ul>
+
+<p>Durante el periodo de transición también pueden utilizarse <strong>mecanismos híbridos</strong>, que combinan algoritmos criptográficos tradicionales con algoritmos poscuánticos. De esta manera se busca mantener la compatibilidad y disponer de protección frente a posibles ataques cuánticos.</p>
+
+<h2>8. Resumen</h2>
+
+<div class="definicion">
+    <p><strong>Criptografía poscuántica:</strong> conjunto de algoritmos criptográficos diseñados para resistir ataques realizados tanto con ordenadores clásicos como con futuros ordenadores cuánticos.</p>
+
+    <p><strong>Principal amenaza:</strong> el algoritmo de Shor, que puede comprometer RSA, Diffie-Hellman y ECC en un ordenador cuántico suficientemente potente.</p>
+
+    <p><strong>Principales familias:</strong></p>
+    <ul>
+        <li>Criptografía basada en retículos.</li>
+        <li>Criptografía basada en códigos correctores de errores.</li>
+        <li>Criptografía basada en funciones hash.</li>
+    </ul>
+
+    <p><strong>Principales estándares del NIST:</strong></p>
+    <ul>
+        <li>ML-KEM (FIPS 203): establecimiento de claves.</li>
+        <li>ML-DSA (FIPS 204): firmas digitales.</li>
+        <li>SLH-DSA (FIPS 205): firmas digitales basadas en funciones hash.</li>
+    </ul>
+
+    <p><strong>Objetivo:</strong> garantizar la seguridad de las comunicaciones y de la información frente a los avances de la computación cuántica.</p>
+</div>
+
+<h2>9. Diferencia entre criptografía cuántica y poscuántica</h2>
+
+<p>Aunque ambas están relacionadas con la seguridad en la era de la computación cuántica, son tecnologías diferentes:</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Criptografía cuántica</th>
+            <th>Criptografía poscuántica</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Utiliza principios físicos de la mecánica cuántica.</td>
+            <td>Utiliza algoritmos matemáticos clásicos.</td>
+        </tr>
+        <tr>
+            <td>Puede utilizar fotones y dispositivos especializados.</td>
+            <td>Funciona en ordenadores y redes convencionales.</td>
+        </tr>
+        <tr>
+            <td>Su principal aplicación es la distribución cuántica de claves.</td>
+            <td>Busca sustituir los algoritmos vulnerables a los ataques cuánticos.</td>
+        </tr>
+        <tr>
+            <td>Requiere equipamiento específico para la comunicación cuántica.</td>
+            <td>Requiere actualizar el software, los protocolos y, en algunos casos, el hardware existente.</td>
+        </tr>
+    </tbody>
+</table>
+
+
+</section>
+
+
+<!--
+      
+   <section id="altres-recursos">
+      <hr><h2 id="quizz_title">Comprueba tu progreso...</h2>
+    <div id="progress-container">
+    <div id="progress-bar"></div>  </div>
+    <!-- <div id="percentatge-text">0%</div>  
+
+    <div class="quiz-container">
+        <h4 id="pregunta-text"></h4>
+        <div id="options-container" class="options">
+        </div>
+
+        <p id="feedback"></p>
+        <button id="btn-pista"  onclick="mostrarPista()">🕵️‍♂️ Quieres una pista??</button>
+        <button id="btn-seguent" onclick="seguentPregunta()">      ➕ Siguiente pregunta </button>
+        <button id="btn-reiniciar"  onclick="carregarPreguntes('RA21__1')">🔁 Reiniciar</button>
+        <p id="pista"></p>
+         
+   </section>
+-->
+
+
+  
+
     </main>
 
     <footer>
@@ -634,7 +1249,7 @@ ISBN; códigos EAN.</p>
 <script src="scriptsunitats.js"></script>
 <script>
       // Executar en carregar la pàgina
-      // window.onload = carregarPreguntes('RA12__1');
+      window.onload = carregarPreguntes('RA21__1');
 </script>
   
 </body>
