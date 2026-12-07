@@ -1,0 +1,454 @@
+[
+  {
+    "CE": "a",
+    "titol": "¿Cuál de las siguientes situaciones puede favorecer una violación de contraseñas?",
+    "titol-curt": "Métodos de obtención de contraseñas",
+    "pista": "Distingue entre las medidas de protección y las técnicas utilizadas para conseguir credenciales.",
+    "opcions": [
+      {
+        "text": "Utilizar contraseñas diferentes y complejas para cada servicio.",
+        "correcte": false,
+        "feedback": "Incorrecto. Utilizar contraseñas únicas y complejas reduce el riesgo de que una filtración permita acceder a otras cuentas."
+      },
+      {
+        "text": "Reutilizar credenciales o sufrir ataques de phishing, fuerza bruta o diccionario.",
+        "correcte": true,
+        "feedback": "Correcto. La reutilización de contraseñas facilita los accesos indebidos cuando se filtran credenciales, mientras que el phishing, la fuerza bruta y los ataques de diccionario son técnicas utilizadas para obtenerlas."
+      },
+      {
+        "text": "Activar la autenticación multifactor y limitar los intentos de inicio de sesión.",
+        "correcte": false,
+        "feedback": "Incorrecto. La autenticación multifactor y la limitación de intentos dificultan los accesos no autorizados y ayudan a proteger las credenciales."
+      },
+      {
+        "text": "Utilizar gestores de contraseñas y cambiar las claves comprometidas.",
+        "correcte": false,
+        "feedback": "Incorrecto. Los gestores permiten almacenar credenciales de forma segura y cambiar las contraseñas comprometidas reduce el riesgo de accesos posteriores."
+      }
+    ]
+  },
+  {
+    "_comment": "Escenarios para fortificar LANs",
+    "CE": "a",
+    "titol": "¿En cuál de los siguientes escenarios es especialmente necesario fortificar una red interna debido al riesgo de exposición de información crítica?",
+    "titol-curt": "Fortificación de redes con datos sensibles",
+    "pista": "Piensa en las consecuencias que tendría un acceso no autorizado a la información almacenada.",
+    "opcions": [
+      {
+        "text": "Cuando la red contiene información confidencial, como historiales médicos o datos bancarios.",
+        "correcte": true,
+        "feedback": "Correcto. La información sensible requiere medidas adicionales de protección, como segmentación de red, cifrado, control de acceso mediante RBAC y prevención de fugas de datos (DLP)."
+      },
+      {
+        "text": "Cuando la red conecta numerosos dispositivos de impresión y almacenamiento compartido.",
+        "correcte": false,
+        "feedback": "Incorrecto. La cantidad de dispositivos conectados no implica necesariamente que exista información crítica. El riesgo depende especialmente de los datos que se almacenan y procesan."
+      },
+      {
+        "text": "Cuando la red utiliza diferentes sistemas operativos y dispositivos de distintos fabricantes.",
+        "correcte": false,
+        "feedback": "Incorrecto. La diversidad de sistemas puede aumentar la complejidad de administración y mantenimiento, pero no constituye por sí misma el escenario de mayor exposición de información crítica."
+      },
+      {
+        "text": "Cuando la red permite que numerosos usuarios compartan recursos y aplicaciones corporativas.",
+        "correcte": false,
+        "feedback": "Incorrecto. Compartir recursos puede requerir controles de acceso adecuados, pero el escenario especialmente crítico es aquel en el que se maneja información sensible o confidencial."
+      }
+    ]
+  },
+  {
+    "CE": "a2",
+    "titol": "¿Qué tipo de ataque a una LAN se produce cuando un atacante introduce datos falsificados en un sistema, afectando a la autenticidad de la información?",
+    "titol-curt": "Tipos de ataques a una LAN",
+    "pista": "Busca el tipo de ataque relacionado con la introducción de objetos o datos falsificados.",
+    "opcions": [
+      {
+        "text": "Interrupción.",
+        "correcte": false,
+        "feedback": "Incorrecto. La interrupción afecta principalmente a la disponibilidad de los recursos o servicios."
+      },
+      {
+        "text": "Interceptación.",
+        "correcte": false,
+        "feedback": "Incorrecto. La interceptación consiste en acceder a recursos para los que no se dispone de permiso, como ocurre con el sniffing."
+      },
+      {
+        "text": "Fabricación o suplantación.",
+        "correcte": true,
+        "feedback": "Correcto. La fabricación o suplantación consiste en introducir objetos o datos falsificados, afectando a la autenticidad de la información. Un ejemplo es el spoofing."
+      },
+      {
+        "text": "Modificación.",
+        "correcte": false,
+        "feedback": "Incorrecto. La modificación consiste en manipular información auténtica para convertirla en falsa, como en un ataque de pharming."
+      }
+    ]
+  },
+  {
+    "CE": "a2",
+    "titol": "¿Cuál es la principal diferencia entre un ataque DoS y un ataque DDoS?",
+    "titol-curt": "Diferencias entre DoS y DDoS",
+    "pista": "Fíjate en cómo se distribuye el origen del tráfico malicioso.",
+    "opcions": [
+      {
+        "text": "Un DoS afecta a un servicio concreto y un DDoS puede afectar a varios servicios.",
+        "correcte": false,
+        "feedback": "Incorrecto. Ambos ataques pueden dirigirse contra uno o varios servicios. La diferencia fundamental no está en el número de servicios afectados, sino en el número de fuentes que generan el tráfico."
+      },
+      {
+        "text": "Un DoS utiliza tráfico automatizado y un DDoS utiliza tráfico generado manualmente.",
+        "correcte": false,
+        "feedback": "Incorrecto. Ambos ataques pueden utilizar herramientas automatizadas. La diferencia entre ellos depende de si el tráfico procede de una o de múltiples fuentes."
+      },
+      {
+        "text": "Un DoS se origina desde una única fuente y un DDoS desde múltiples dispositivos.",
+        "correcte": true,
+        "feedback": "Correcto. Un ataque DoS procede de una única fuente, mientras que un DDoS distribuye el tráfico malicioso entre múltiples dispositivos, que pueden estar coordinados mediante una botnet."
+      },
+      {
+        "text": "Un DoS consume recursos del servidor y un DDoS consume únicamente ancho de banda.",
+        "correcte": false,
+        "feedback": "Incorrecto. Ambos ataques pueden agotar recursos del servidor o consumir ancho de banda. Lo que los diferencia es el número de fuentes desde las que se origina el ataque."
+      }
+    ]
+  },
+  {
+    "CE": "b",
+    "titol": "¿Qué elemento de seguridad perimetral actúa como intermediario entre los usuarios de la red interna y otras redes y debe estar especialmente protegido?",
+    "titol-curt": "Función del bastión en la red",
+    "pista": "Es una máquina expuesta a Internet que generalmente proporciona un único servicio, como un proxy.",
+    "opcions": [
+      {
+        "text": "Router de frontera.",
+        "correcte": false,
+        "feedback": "Incorrecto. El router de frontera se sitúa entre la red interna y otras redes y se encarga de intercambiar tráfico, pero la descripción corresponde al bastión."
+      },
+      {
+        "text": "Perímetro de red.",
+        "correcte": false,
+        "feedback": "Incorrecto. El perímetro es el límite entre la red interna controlada y las redes externas, no un sistema intermediario."
+      },
+      {
+        "text": "Bastión.",
+        "correcte": true,
+        "feedback": "Correcto. El bastión actúa como intermediario entre la red interna y otras redes, está expuesto a posibles ataques y debe estar especialmente asegurado."
+      },
+      {
+        "text": "Servidor de backup.",
+        "correcte": false,
+        "feedback": "Incorrecto. Un servidor de backup se utiliza para almacenar copias de seguridad y no corresponde a la definición de bastión."
+      }
+    ]
+  },
+  {
+    "CE": "b",
+    "titol": "¿Qué característica define mejor a una DMZ dentro de una red?",
+    "titol-curt": "Características de una DMZ",
+    "pista": "Piensa en la posición de la DMZ entre Internet y la red privada y en el tipo de servidores que suele contener.",
+    "opcions": [
+      {
+        "text": "Es una subred privada destinada a gestionar las comunicaciones entre los equipos internos.",
+        "correcte": false,
+        "feedback": "Incorrecto. Una subred interna puede organizar las comunicaciones de los equipos, pero la DMZ está pensada para aislar los servicios que necesitan ser accesibles desde redes externas."
+      },
+      {
+        "text": "Es una subred separada de la red interna que aloja servicios accesibles desde redes externas.",
+        "correcte": true,
+        "feedback": "Correcto. La DMZ permite publicar servicios, como servidores web o de correo, manteniéndolos separados de la red interna y aplicando reglas de acceso controladas."
+      },
+      {
+        "text": "Es una subred aislada que almacena copias de seguridad y archivos de recuperación.",
+        "correcte": false,
+        "feedback": "Incorrecto. Esa función corresponde a una zona de copias de seguridad. La DMZ se utiliza principalmente para alojar servicios que deben ser accesibles desde el exterior."
+      },
+      {
+        "text": "Es una subred inalámbrica que proporciona conexión a dispositivos externos y móviles.",
+        "correcte": false,
+        "feedback": "Incorrecto. Una red inalámbrica proporciona conectividad mediante Wi-Fi, mientras que una DMZ es una zona de seguridad diseñada para separar servicios expuestos de la red interna."
+      }
+    ]
+  },
+  {
+    "_comment": "Protocolos seguros de comunicación",
+    "CE": "c",
+    "titol": "¿Qué protocolo se utiliza para establecer comunicaciones web seguras y utiliza normalmente el puerto 443?",
+    "titol-curt": "Protocolo HTTPS y puerto habitual",
+    "pista": "Es la versión segura de HTTP y protege las comunicaciones web.",
+    "opcions": [
+      {
+        "text": "SSH",
+        "correcte": false,
+        "feedback": "Incorrecto. SSH utiliza normalmente el puerto 22 y se emplea para acceso remoto seguro."
+      },
+      {
+        "text": "HTTPS",
+        "correcte": true,
+        "feedback": "Correcto. HTTPS es la versión segura de HTTP y utiliza normalmente el puerto 443."
+      },
+      {
+        "text": "SNMPv3",
+        "correcte": false,
+        "feedback": "Incorrecto. SNMPv3 se utiliza para la gestión y monitorización de dispositivos y utiliza los puertos UDP 161/162."
+      },
+      {
+        "text": "DNSSEC",
+        "correcte": false,
+        "feedback": "Incorrecto. DNSSEC protege la integridad y autenticidad de las respuestas DNS, pero no es un protocolo para comunicaciones web."
+      }
+    ]
+  },
+  {
+    "CE": "c",
+    "titol": "¿Cuál de los siguientes protocolos de seguridad inalámbrica se considera actualmente antiguo y muy inseguro, por lo que no se recomienda su uso?",
+    "titol-curt": "Inseguridad del protocolo WEP",
+    "pista": "Es un protocolo anterior a WPA2 y WPA3.",
+    "opcions": [
+      {
+        "text": "WPA3",
+        "correcte": false,
+        "feedback": "Incorrecto. WPA3 es un protocolo moderno de seguridad para redes Wi-Fi."
+      },
+      {
+        "text": "RADIUS",
+        "correcte": false,
+        "feedback": "Incorrecto. RADIUS permite realizar autenticación centralizada, por ejemplo para 802.1X, VPN o Wi-Fi."
+      },
+      {
+        "text": "Kerberos",
+        "correcte": false,
+        "feedback": "Incorrecto. Kerberos es un protocolo de autenticación utilizado, entre otros entornos, en dominios Windows."
+      },
+      {
+        "text": "WEP",
+        "correcte": true,
+        "feedback": "Correcto. WEP es un protocolo antiguo y actualmente muy inseguro, por lo que no se recomienda utilizarlo."
+      }
+    ]
+  },
+  {
+    "CE": "d",
+    "titol": "¿Qué información puede ser necesaria para configurar un cliente VPN?",
+    "titol-curt": "Configuración de un cliente VPN",
+    "pista": "Piensa en los datos necesarios para identificar el servidor y autenticar al usuario.",
+    "opcions": [
+      {
+        "text": "La dirección IP del dispositivo, la máscara de red y la puerta de enlace.",
+        "correcte": false,
+        "feedback": "Incorrecto. Estos datos permiten configurar la conectividad IP del dispositivo, pero no identifican por sí solos el servidor VPN ni el método de autenticación."
+      },
+      {
+        "text": "El nombre del equipo, el grupo de trabajo y el servidor DNS.",
+        "correcte": false,
+        "feedback": "Incorrecto. Estos parámetros pueden formar parte de la configuración de una red, pero no suelen ser suficientes para establecer una conexión VPN."
+      },
+      {
+        "text": "La dirección del servidor DNS, el nombre del usuario y el tipo de conexión inalámbrica.",
+        "correcte": false,
+        "feedback": "Incorrecto. Estos datos pueden intervenir en otras configuraciones de red, pero no proporcionan la información necesaria para identificar y autenticar una conexión VPN."
+      },
+      {
+        "text": "La dirección del servidor VPN, el protocolo, las credenciales y las claves o certificados necesarios.",
+        "correcte": true,
+        "feedback": "Correcto. La configuración puede requerir la dirección del servidor, el protocolo o tipo de VPN y los datos de autenticación, como credenciales, claves compartidas o certificados, según la tecnología utilizada."
+      }
+    ]
+  },
+  {
+    "CE": "d",
+    "titol": "¿Qué característica corresponde a una VPN configurada en el nivel de red (Capa 3)?",
+    "titol-curt": "VPN en la capa de red",
+    "pista": "En este nivel se trabaja directamente con los paquetes IP.",
+    "opcions": [
+      {
+        "text": "Protege únicamente una aplicación concreta, como un navegador.",
+        "correcte": false,
+        "feedback": "Incorrecto. Esta característica corresponde al nivel de aplicación (Capa 7)."
+      },
+      {
+        "text": "Encapsula paquetes IP y los redirige mediante un túnel cifrado.",
+        "correcte": true,
+        "feedback": "Correcto. En la Capa 3, la VPN encapsula paquetes IP y los transporta mediante un túnel cifrado. Entre los protocolos indicados están IPSec, WireGuard y OpenVPN."
+      },
+      {
+        "text": "Hace que dos interfaces de red funcionen exclusivamente como si fueran dispositivos físicos conectados al mismo cable.",
+        "correcte": false,
+        "feedback": "Incorrecto. La descripción corresponde al objetivo de una VPN de nivel de enlace de datos (Capa 2)."
+      },
+      {
+        "text": "Solo permite establecer túneles mediante SSH.",
+        "correcte": false,
+        "feedback": "Incorrecto. SSH Tunneling aparece como ejemplo de protección a nivel de aplicación, mientras que en Capa 3 se utilizan protocolos como IPSec, WireGuard u OpenVPN."
+      }
+    ]
+  },
+  {
+    "CE": "d2",
+    "titol": "Una empresa configura una VPN amb OpenVPN. ¿Qué puerto utiliza habitualmente este protocolo cuando trabaja sobre UDP?",
+    "titol-curt": "Puerto habitual de OpenVPN",
+    "pista": "Recuerda el puerto asociado tradicionalmente a OpenVPN.",
+    "opcions": [
+      {
+        "text": "El puerto UDP 51820.",
+        "correcte": false,
+        "feedback": "Incorrecto. El puerto UDP 51820 es el utilizado habitualmente por WireGuard."
+      },
+      {
+        "text": "El puerto UDP 500.",
+        "correcte": false,
+        "feedback": "Incorrecto. El puerto UDP 500 se utiliza habitualmente para la negociación inicial de claves mediante IKE en IPsec."
+      },
+      {
+        "text": "El puerto UDP 1194.",
+        "correcte": true,
+        "feedback": "Correcto. OpenVPN utiliza habitualmente el puerto UDP 1194, aunque puede configurarse para utilizar otros puertos y también funcionar sobre TCP."
+      },
+      {
+        "text": "El puerto UDP 4500.",
+        "correcte": false,
+        "feedback": "Incorrecto. El puerto UDP 4500 se utiliza habitualmente en IPsec para NAT Traversal y el transporte del tráfico protegido."
+      }
+    ]
+  },
+  {
+    "CE": "d2",
+    "titol": "¿Qué objetivo persigue el uso de algoritmos poscuánticos en los sistemas VPN?",
+    "titol-curt": "Criptografía poscuántica en VPN",
+    "pista": "Piensa en las posibles capacidades de los futuros ordenadores cuánticos para atacar los sistemas criptográficos actuales.",
+    "opcions": [
+      {
+        "text": "Mejorar el rendimiento de las conexiones mediante técnicas criptográficas más rápidas.",
+        "correcte": false,
+        "feedback": "Incorrecto. El objetivo principal de la criptografía poscuántica no es acelerar las conexiones, sino utilizar algoritmos resistentes a los ataques de ordenadores cuánticos."
+      },
+      {
+        "text": "Resistir ataques cuánticos contra los mecanismos criptográficos utilizados en las comunicaciones.",
+        "correcte": true,
+        "feedback": "Correcto. Los algoritmos poscuánticos están diseñados para resistir ataques que podrían realizar futuros ordenadores cuánticos. Su uso busca proteger, entre otros elementos, el intercambio de claves y las comunicaciones cifradas."
+      },
+      {
+        "text": "Reemplazar los mecanismos de autenticación por sistemas basados en claves más largas.",
+        "correcte": false,
+        "feedback": "Incorrecto. La criptografía poscuántica no elimina la autenticación. Existen algoritmos poscuánticos tanto para el establecimiento de claves como para las firmas digitales."
+      },
+      {
+        "text": "Evitar el intercambio de claves y mantener las comunicaciones sin cifrado adicional.",
+        "correcte": false,
+        "feedback": "Incorrecto. Las comunicaciones VPN siguen necesitando mecanismos criptográficos para establecer claves y proteger los datos. Los algoritmos poscuánticos buscan hacer estos mecanismos resistentes a amenazas cuánticas."
+      }
+    ]
+  },
+  {
+    "_comment": "Servidores de acceso remoto",
+    "CE": "e",
+    "titol": "¿Cuál es la función principal de un servidor de acceso remoto?",
+    "titol-curt": "Función de un servidor de acceso remoto",
+    "pista": "Piensa en qué permite hacer a un usuario que no se encuentra físicamente en la red.",
+    "opcions": [
+      {
+        "text": "Gestionar las direcciones IP y los parámetros de conexión de los equipos.",
+        "correcte": false,
+        "feedback": "Incorrecto. Esa función corresponde a servicios como DHCP, que asignan direcciones IP y otros parámetros de red, pero no proporcionan acceso remoto a los recursos."
+      },
+      {
+        "text": "Centralizar el almacenamiento de archivos y las copias de seguridad de la organización.",
+        "correcte": false,
+        "feedback": "Incorrecto. El almacenamiento centralizado y las copias de seguridad son funciones de servidores de archivos o sistemas de respaldo, no la finalidad de un servidor de acceso remoto."
+      },
+      {
+        "text": "Permitir que los usuarios accedan a recursos de la red desde otra ubicación.",
+        "correcte": true,
+        "feedback": "Correcto. Un servidor de acceso remoto permite establecer conexiones desde ubicaciones externas para utilizar recursos y servicios de una red, aplicando los controles de autenticación y autorización correspondientes."
+      },
+      {
+        "text": "Supervisar el tráfico de red y bloquear las conexiones que incumplen las reglas.",
+        "correcte": false,
+        "feedback": "Incorrecto. Esa función corresponde principalmente a sistemas de supervisión y cortafuegos, que analizan o filtran el tráfico, pero no proporcionan por sí mismos acceso remoto a los usuarios."
+      }
+    ]
+  },
+  {
+    "CE": "e",
+    "titol": "Una persona quiere acceder desde casa al escritorio de un ordenador Windows situado en la oficina. ¿Qué tecnología del contenido sería la más directamente adecuada?",
+    "titol-curt": "Escritorio remoto Windows mediante RDP",
+    "pista": "Busca la tecnología que proporciona acceso al escritorio remoto de una máquina Windows.",
+    "opcions": [
+      {
+        "text": "RDP.",
+        "correcte": true,
+        "feedback": "Correcto. RDP permite acceder al escritorio remoto de una máquina Windows. El usuario puede iniciar sesión desde casa y utilizar el escritorio de la oficina."
+      },
+      {
+        "text": "SSH.",
+        "correcte": false,
+        "feedback": "Incorrecto. SSH permite principalmente acceder a servidores mediante terminal en modo texto, especialmente en Linux o Unix."
+      },
+      {
+        "text": "FTP.",
+        "correcte": false,
+        "feedback": "Incorrecto. FTP está orientado a la transferencia y acceso a archivos, no al control del escritorio remoto."
+      },
+      {
+        "text": "VPN.",
+        "correcte": false,
+        "feedback": "Incorrecto. Una VPN permite conectar con una red privada como si se estuviera dentro de ella, pero no proporciona por sí misma el escritorio remoto de Windows."
+      }
+    ]
+  },
+  {
+    "_comment": "Protocolos de autenticación por pasarela",
+    "CE": "f",
+    "titol": "¿Cuál es la función principal de una pasarela de autenticación?",
+    "titol-curt": "Función de una pasarela de autenticación",
+    "pista": "Piensa en qué debe comprobar antes de permitir el acceso a un recurso protegido.",
+    "opcions": [
+      {
+        "text": "Verificar la identidad del usuario antes de permitirle el acceso.",
+        "correcte": true,
+        "feedback": "Correcto. La pasarela de autenticación actúa como un punto de control que verifica la identidad del usuario antes de permitir el acceso al recurso protegido."
+      },
+      {
+        "text": "Asignar automáticamente permisos de administrador a todos los usuarios.",
+        "correcte": false,
+        "feedback": "Incorrecto. La pasarela verifica la identidad, pero no concede automáticamente permisos de administrador."
+      },
+      {
+        "text": "Cifrar todos los archivos almacenados en el servidor.",
+        "correcte": false,
+        "feedback": "Incorrecto. Su función principal es controlar y verificar el acceso, no cifrar los archivos almacenados."
+      },
+      {
+        "text": "Sustituir el sistema de autenticación del recurso protegido por un firewall.",
+        "correcte": false,
+        "feedback": "Incorrecto. Una pasarela puede integrarse con diferentes sistemas y protocolos de autenticación, pero no tiene como función sustituirlos por un firewall."
+      }
+    ]
+  },
+  {
+    "CE": "f",
+    "titol": "¿Qué diferencia principal existe entre PAP y CHAP?",
+    "titol-curt": "Diferencias entre PAP y CHAP",
+    "pista": "Fíjate especialmente en cómo se transmite la contraseña durante la autenticación.",
+    "opcions": [
+      {
+        "text": "PAP utiliza certificados y CHAP utiliza exclusivamente tokens XML.",
+        "correcte": false,
+        "feedback": "Incorrecto. El contenido no establece esa diferencia entre PAP y CHAP."
+      },
+      {
+        "text": "PAP utiliza un reto-respuesta hash y CHAP envía la contraseña en texto plano.",
+        "correcte": false,
+        "feedback": "Incorrecto. Es al contrario: PAP envía usuario y contraseña en texto plano, mientras que CHAP utiliza un mecanismo de reto y respuesta hash."
+      },
+      {
+        "text": "PAP envía el usuario y la contraseña en texto plano, mientras que CHAP utiliza un reto y respuesta hash.",
+        "correcte": true,
+        "feedback": "Correcto. PAP transmite las credenciales en texto plano, mientras que CHAP utiliza un mecanismo de reto-respuesta hash para evitar enviar directamente la contraseña."
+      },
+      {
+        "text": "Ambos protocolos utilizan exactamente el mismo mecanismo de autenticación.",
+        "correcte": false,
+        "feedback": "Incorrecto. PAP y CHAP utilizan mecanismos diferentes para realizar la autenticación."
+      }
+    ]
+  }
+]
