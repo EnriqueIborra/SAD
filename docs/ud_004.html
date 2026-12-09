@@ -32,10 +32,11 @@
     <a href="#reglas">Reglas de filtrado</a>
     <a href="#registro">Registro de sucesos. logs</a>
     <a href="#opciones">Opciones</a>
+    <a href="#iptables">iptables / ufw</a>    
     <a href="#pruebas">Pruebas</a>
     <a href="#documentacion">Documentación</a>
-   <!-- <a href="#practica">Practica</a>
-    <a href="#altres-recursos">Comprueba tu progreso</a>  -->
+   <!-- <a href="#practica">Practica</a>  -->
+    <a href="#altres-recursos">Comprueba tu progreso</a>  
   </div>
 
   <div style="width: 100%;">
@@ -55,12 +56,12 @@
       <h3> Características principales de un firewall</h3>
       
       <ul>
-        <li>Filtrado de paquetes:	Analiza cada paquete de red y lo bloquea o permite según reglas.</li>
+        <li>Filtrado de paquetes:	Analiza cada paquete de red y lo bloquea o permite según <strong>reglas</strong>.</li>
+        <li>Listas de control de acceso (ACLs):	Define qué tráfico está permitido o denegado.</li>
+        <li>Traducción de direcciones (NAT):	Oculta direcciones internas detrás de una IP pública.</li>
+        <li>Registro y alertas:	Guarda eventos de tráfico y puede enviar alertas de seguridad.</li>
         <li>Inspección de estado: (stateful)	Entiende el contexto de las conexiones (por ejemplo, solicitudes ya establecidas).</li>
         <li>Filtrado por aplicación:	Detecta y controla tráfico de aplicaciones específicas (ej. WhatsApp, YouTube).</li>
-        <li>Listas de control de acceso (ACLs):	Define qué tráfico está permitido o denegado.</li>
-        <li>Registro y alertas:	Guarda eventos de tráfico y puede enviar alertas de seguridad.</li>
-        <li>Traducción de direcciones (NAT):	Oculta direcciones internas detrás de una IP pública.</li>
         <li>VPN: Algunos cortafuegos permiten establecer túneles VPN seguros.</li>
       </ul>
 
@@ -255,6 +256,8 @@
 
 
 
+
+
     <section id="niveles">
         <h2>Niveles de Filtrado de un Cortafuegos (Firewall)</h1>
           <h3>¿Qué es el filtrado en un firewall?</h3>
@@ -378,6 +381,28 @@ sudo ufw default deny
 sudo ufw allow 22/tcp
 sudo ufw allow 80,443/tcp
 sudo ufw enable</code></pre>
+<pre>- Consultar el estad (ufw status).
+- Desactivarlo (ufw disable).
+- Eliminar reglas (ufw delete).</pre>
+<pre># Permitir todas las conexiones procedentes de una IP
+sudo ufw allow from 192.168.1.50
+
+# Denegar todas las conexiones procedentes de una IP
+sudo ufw deny from 192.168.1.60
+
+# Permitire que una IP accedaa al puerto 22 (SSH)
+sudo ufw allow from 192.168.1.50 to any port 22 proto tcp</pre>
+<pre># Permitir conexiones entrantes al puerto 80 (HTTP)
+sudo ufw allow in 80/tcp
+
+# Denegar conexiones entrantes al puerto 23 (Telnet)
+sudo ufw deny in 23/tcp
+
+# Permitir conexiones salientes al puerto 443 (HTTPS)
+sudo ufw allow out 443/tcp
+
+# Denegar conexiones salientes al puerto 25 (SMTP)
+sudo ufw deny out 25/tcp</pre>
 
     </section>
 
@@ -419,6 +444,10 @@ sudo ufw enable</code></pre>
 
 
 
+
+
+
+
     <section id="registro">
       <h2>📋 ¿Qué es el registro de sucesos en un firewall?</h2>
       <p>El <strong>registro de sucesos</strong> en un firewall es un conjunto de anotaciones automáticas que reflejan la actividad del 
@@ -455,7 +484,7 @@ sudo ufw enable</code></pre>
         <ul> Accede a través de
           <li>Interfaz web del firewall</li>
           <li>Syslog centralizado (si tienes un servidor de logs)</li>
-          <li>Herramientas SIEM (como Splunk, Graylog, ELK)</li>
+          <li>Herramientas SIEM (como Splunk, Graylog, ELK, Wazuh, Security Onion)</li>
         </ul>
         <p>Exporta los logs si es necesario, en formato .log, .txt o .csv.       </p>
  
@@ -538,6 +567,295 @@ sudo ufw enable</code></pre>
 
 
     </section>
+
+
+
+
+
+
+
+
+  <section id="iptables">
+    <h2>Configuración de cortafuegos en Linux</h2>
+    <p>Linux dispone de diferentes herramientas para configurar y administrar cortafuegos. Entre las más conocidas se encuentran <strong>iptables</strong> y <strong>UFW (Uncomplicated Firewall)</strong>.</p>
+    <p>Ambas permiten controlar el tráfico de red mediante reglas que determinan qué comunicaciones se aceptan, cuáles se rechazan y cuáles se descartan. La diferencia principal es el nivel de complejidad: iptables ofrece un control detallado, mientras que UFW proporciona una interfaz más sencilla para administrar las reglas.</p>
+
+    <h3>iptables</h3>
+    <h4>¿Qué es iptables?</h4>
+    <p><strong>iptables</strong> es una herramienta de administración del cortafuegos de Linux que permite definir, consultar y modificar reglas para filtrar paquetes de red.</p>
+    <p>Su funcionamiento se basa en el subsistema <strong>Netfilter</strong> del núcleo de Linux, que es el encargado de procesar los paquetes y aplicar las decisiones de filtrado. iptables proporciona una interfaz desde la terminal para configurar estas reglas.</p>
+    <p>Con iptables podemos:</p>
+    <ul>
+      <li>Permitir o bloquear conexiones según su dirección IP de origen o destino.</li>
+      <li>Controlar el tráfico según el puerto y el protocolo (TCP, UDP, ICMP...).</li>
+      <li>Establecer políticas para las conexiones entrantes, salientes y reenviadas.</li>
+      <li>Realizar traducción de direcciones de red (NAT).</li>
+      <li>Registrar determinados paquetes para analizar la actividad de la red.</li>
+    </ul>
+    <p>iptables trabaja principalmente desde la línea de comandos y requiere conocer la estructura de sus reglas. Por ello, es una herramienta potente, aunque su configuración puede resultar compleja.</p>
+    <div class="alert">
+      <strong>Importante:</strong> iptables es una herramienta clásica de administración de Netfilter. En las distribuciones Linux actuales también puede utilizarse el sistema nftables, que es el sucesor de iptables. Algunas instalaciones mantienen compatibilidad mediante una interfaz de iptables que utiliza nftables como backend.
+    </div>
+
+    <h4>Tablas y cadenas</h4>
+    <p>iptables organiza las reglas mediante dos elementos: <strong>tablas</strong> y <strong>cadenas</strong>.</p>
+    <p><strong>Las tablas</strong> agrupan las reglas según la finalidad del tratamiento que se quiere realizar sobre los paquetes.</p>
+    <table>
+      <tr>        <th>Tabla</th>         <th>Finalidad</th>      </tr>
+      <tr>        <td><strong>filter</strong></td>        <td>Es la tabla predeterminada. Se utiliza para permitir o bloquear paquetes.</td>      </tr>
+      <tr>        <td><strong>nat</strong></td>        <td>Se utiliza para realizar traducciones de direcciones de red (NAT), por ejemplo, para compartir una conexión a Internet.</td>      </tr>
+      <tr>        <td><strong>mangle</strong></td>        <td>Permite modificar determinados campos de los paquetes, como los relacionados con el tipo de servicio.</td>      </tr>
+      <tr>        <td><strong>raw</strong></td>        <td>Permite configurar excepciones al seguimiento de conexiones (conntrack).</td>      </tr>
+      <tr>        <td><strong>security</strong></td>        <td>Se utiliza para aplicar reglas relacionadas con mecanismos de seguridad de Linux, como los módulos de seguridad del sistema.</td>      </tr>
+    </table>
+    <p>La tabla más utilizada para configurar un cortafuegos básico es <strong>filter</strong>, ya que permite decidir qué paquetes se aceptan o se bloquean.</p>
+    <p><strong>Las cadenas</strong> son listas ordenadas de reglas que se aplican a los paquetes según el recorrido que realizan por el sistema.</p>
+    <p>En la tabla filter existen tres cadenas principales:</p>
+    <table>
+      <tr>        <th>Cadena</th>        <th>Función</th>        <th>Ejemplo</th>      </tr>
+      <tr>        <td><strong>INPUT</strong></td>        <td>Controla los paquetes que tienen como destino el propio equipo Linux.</td>        <td>Permitir conexiones SSH al servidor.</td>     </tr>
+      <tr>        <td><strong>OUTPUT</strong></td>        <td>Controla los paquetes que genera el propio equipo y que salen hacia otros destinos.</td>        <td>Permitir que el servidor acceda a páginas web.</td>      </tr>
+      <tr>        <td><strong>FORWARD</strong></td>        <td>Controla los paquetes que atraviesan el equipo Linux cuando este actúa como encaminador (router).</td>        <td>Permitir que los equipos de una red local accedan a Internet a través del servidor.</td>      </tr>
+    </table>
+    <p>Por ejemplo, si un servidor recibe una conexión SSH desde otro ordenador, el paquete se procesa mediante la cadena INPUT. Si el propio servidor inicia una conexión hacia otro equipo, se procesa mediante OUTPUT.</p>
+    <p>En cambio, si el servidor actúa como router y recibe un paquete destinado a otro equipo de la red, este se procesa mediante FORWARD.</p>
+    <p>Además de las cadenas predefinidas, es posible crear cadenas personalizadas para organizar reglas y facilitar su administración.</p>
+
+    <h4>Estructura y sintaxis de las reglas</h4>
+    <p>Las reglas de iptables permiten establecer condiciones que deben cumplir los paquetes y definir qué acción se realizará cuando se cumplan.</p>
+    <p>La sintaxis general de una regla es:</p>
+    <pre><code>sudo iptables -t TABLA -A CADENA CONDICIONES -j ACCION</code></pre>
+    <p>Los elementos principales son:</p>
+    <ul>
+      <li><strong>-t TABLA:</strong> indica la tabla sobre la que se quiere trabajar. Si no se especifica, se utiliza la tabla filter.</li>
+      <li><strong>-A CADENA:</strong> añade una regla al final de la cadena indicada (INPUT, OUTPUT o FORWARD).</li>
+      <li><strong>CONDICIONES:</strong> establecen las características que deben cumplir los paquetes para que se aplique la regla.</li>
+      <li><strong>-j ACCION:</strong> indica qué acción se realizará cuando un paquete coincida con la regla.</li>
+    </ul>
+
+    <p>Entre las condiciones más habituales encontramos:</p>
+
+    <table>
+      <tr>        <th>Parámetro</th>        <th>Significado</th>        <th>Ejemplo</th>      </tr>
+      <tr>        <td><code>-s</code></td>        <td>Dirección IP o red de origen.</td>        <td><code>-s 192.168.1.50</code></td>      </tr>
+      <tr>        <td><code>-d</code></td>        <td>Dirección IP o red de destino.</td>        <td><code>-d 192.168.1.100</code></td>      </tr>
+      <tr>        <td><code>-p</code></td>        <td>Protocolo de red.</td>        <td><code>-p tcp</code></td>      </tr>
+      <tr>        <td><code>--dport</code></td>        <td>Puerto de destino.</td>        <td><code>--dport 80</code></td>      </tr>
+      <tr>        <td><code>--sport</code></td>        <td>Puerto de origen.</td>        <td><code>--sport 443</code></td>      </tr>
+      <tr>        <td><code>-i</code></td>        <td>Interfaz de red por la que entra el paquete.</td>        <td><code>-i eth0</code></td>      </tr>
+      <tr>        <td><code>-o</code></td>        <td>Interfaz de red por la que sale el paquete.</td>        <td><code>-o eth1</code></td>      </tr>
+    </table>
+    <p>Por ejemplo, la siguiente regla permite conexiones TCP entrantes dirigidas al puerto 80:</p>
+    <pre><code>sudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT</code></pre>
+    <p>La regla se interpreta de la siguiente manera:</p>
+    <ol>
+      <li><code>-A INPUT</code>: añade la regla a la cadena de entrada.</li>
+      <li><code>-p tcp</code>: se aplica únicamente al protocolo TCP.</li>
+      <li><code>--dport 80</code>: afecta a los paquetes cuyo puerto de destino es el 80.</li>
+      <li><code>-j ACCEPT</code>: permite los paquetes que cumplen las condiciones.</li>
+    </ol>
+    <p><strong>Orden de evaluación:</strong> las reglas de una cadena se comprueban secuencialmente, desde la primera hasta la última. Cuando una regla aplica una acción que termina el procesamiento, como ACCEPT, DROP o REJECT, no se siguen evaluando las siguientes reglas de esa cadena.</p>
+    <p>Por tanto, el orden de las reglas es importante, ya que una regla anterior puede determinar el resultado antes de llegar a otra posterior.</p>
+
+    <h4>Acciones principales</h4>
+    <p>La opción <code>-j</code> permite indicar la acción o destino que se aplicará cuando un paquete coincida con una regla.</p>
+    <table>
+      <tr>
+        <th>Acción</th>        <th>Descripción</th>      </tr>
+      <tr>       <td><strong>ACCEPT</strong></td>        <td>Acepta el paquete y permite que continúe su procesamiento.</td>      </tr>
+      <tr>        <td><strong>DROP</strong></td>        <td>Descarta el paquete silenciosamente, sin enviar una respuesta al origen.</td>      </tr>
+      <tr>        <td><strong>REJECT</strong></td>        <td>Rechaza el paquete y devuelve una respuesta de error al origen, cuando es posible.</td>      </tr>
+      <tr>        <td><strong>LOG</strong></td>        <td>Registra información del paquete en los logs del sistema. No lo acepta ni lo bloquea por sí mismo.</td>      </tr>
+    </table>
+    <p>La diferencia entre DROP y REJECT es importante: DROP descarta el paquete sin informar al emisor, mientras que REJECT comunica que la conexión o el paquete han sido rechazados.</p>
+    <p>La acción LOG permite registrar los paquetes que cumplen determinadas condiciones. Normalmente se utiliza antes de una regla DROP o REJECT para guardar información sobre el tráfico bloqueado.</p>
+
+   <h4>Ejemplos prácticos</h4>
+    <p>A continuación se muestran algunas reglas habituales para configurar un cortafuegos en un servidor Linux.</p>
+    <p><strong>1. Permitir conexiones entrantes al servidor web (HTTP).</strong></p>
+    <pre><code>sudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT</code></pre>
+    <p>Permite las conexiones TCP dirigidas al puerto 80 del servidor, utilizado habitualmente por HTTP.</p>
+    <p><strong>2. Permitir conexiones SSH únicamente desde una IP concreta.</strong></p>
+    <pre><code>sudo iptables -A INPUT -p tcp -s 192.168.1.50 --dport 22 -j ACCEPT</code></pre>
+    <p>Permite que el equipo con IP 192.168.1.50 acceda al servidor mediante SSH. Las conexiones procedentes de otras direcciones no quedan autorizadas por esta regla.</p>
+    <p><strong>3. Bloquear las conexiones procedentes de una dirección IP.</strong></p>
+    <pre><code>sudo iptables -A INPUT -s 192.168.1.60 -j DROP</code></pre>
+    <p>Descarta los paquetes entrantes cuya dirección IP de origen sea 192.168.1.60.</p>
+    <p><strong>4. Bloquear las conexiones entrantes a un puerto.</strong></p>
+    <pre><code>sudo iptables -A INPUT -p tcp --dport 23 -j REJECT</code></pre>
+    <p>Rechaza las conexiones TCP dirigidas al puerto 23, utilizado habitualmente por Telnet.</p>
+    <p><strong>5. Permitir el tráfico de conexiones ya establecidas.</strong></p>
+    <pre><code>sudo iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT</code></pre>
+    <p>Permite los paquetes que pertenecen a conexiones que ya están establecidas o que están relacionadas con otras conexiones existentes. Esto resulta útil para permitir el tráfico de respuesta de conexiones iniciadas previamente.</p>
+    <p><strong>6. Registrar los intentos de conexión al puerto 23 y bloquearlos.</strong></p>
+    <pre><code>sudo iptables -A INPUT -p tcp --dport 23 -j LOG --log-prefix "INTENTO TELNET: "
+sudo iptables -A INPUT -p tcp --dport 23 -j DROP</code></pre>
+
+    <p>La primera regla registra los paquetes que intentan acceder al puerto 23. La segunda los descarta.</p>
+    <p><strong>7. Establecer políticas predeterminadas.</strong></p>
+    <pre><code>sudo iptables -P INPUT DROP
+sudo iptables -P FORWARD DROP
+sudo iptables -P OUTPUT ACCEPT</code></pre>
+
+    <p>Estas órdenes establecen las políticas predeterminadas de las cadenas:</p>
+    <ul>
+      <li>INPUT: se descartan los paquetes entrantes que no coincidan con una regla que permita su paso.</li>
+      <li>FORWARD: se descartan los paquetes que atraviesan el equipo.</li>
+      <li>OUTPUT: se permiten los paquetes generados por el propio equipo.</li>
+    </ul>
+    <div class="alert">       <strong>Precaución:</strong> antes de establecer una política DROP en INPUT, hay que crear y comprobar las reglas que permiten las conexiones necesarias, especialmente SSH si se administra el servidor remotamente. De lo contrario, se puede perder el acceso al equipo. Es recomendable realizar estas pruebas en una máquina virtual o disponer de acceso a la consola.     </div>
+
+    <h4>Gestión y persistencia de las reglas</h4>
+    <p>iptables permite consultar, añadir, eliminar y modificar las reglas del cortafuegos desde la terminal.</p>
+    <p>Algunos comandos habituales son:</p>
+    <table>
+      <tr>        <th>Comando</th>        <th>Función</th>      </tr>
+      <tr>        <td><code>sudo iptables -L -n -v</code></td>        <td>Muestra las reglas y las estadísticas de las cadenas.</td>      </tr>
+      <tr>        <td><code>sudo iptables -S</code></td>        <td>Muestra las reglas en formato de comandos.</td>      </tr>
+      <tr>        <td><code>sudo iptables -A INPUT ...</code></td>        <td>Añade una regla al final de una cadena.</td>      </tr>
+      <tr>        <td><code>sudo iptables -I INPUT 1 ...</code></td>        <td>Inserta una regla en una posición concreta, en este caso al principio.</td>      </tr>
+      <tr>        <td><code>sudo iptables -D INPUT 1</code></td>        <td>Elimina la primera regla de la cadena INPUT.</td>      </tr>
+      <tr>        <td><code>sudo iptables -F</code></td>        <td>Elimina todas las reglas de las cadenas de la tabla seleccionada (por defecto, filter).</td>      </tr>
+    </table>
+    <p><strong>Persistencia de las reglas</strong></p>
+    <p>Las reglas introducidas directamente con iptables se almacenan en el sistema en ejecución, pero no se guardan automáticamente para el siguiente arranque. Si se reinicia el equipo, pueden perderse.</p>
+    <p>En sistemas Debian y Ubuntu se puede utilizar el paquete <strong>iptables-persistent</strong> para guardar y recuperar las reglas automáticamente.</p>
+    <pre><code># Instalar el paquete
+sudo apt install iptables-persistent
+
+# Guardar las reglas actuales
+sudo netfilter-persistent save
+
+# Recuperar las reglas guardadas
+sudo netfilter-persistent reload
+
+# Consultar el estado del servicio
+sudo systemctl status netfilter-persistent</code></pre>
+    <p>Este mecanismo permite conservar la configuración del cortafuegos después de reiniciar el sistema. Las reglas IPv4 e IPv6 se gestionan por separado.</p>
+
+    <hr>
+    <h3>UFW (Uncomplicated Firewall)</h3>
+    <h4>¿Qué es UFW y cuál es su relación con iptables?</h4>
+    <p><strong>UFW (Uncomplicated Firewall)</strong> es una herramienta diseñada para simplificar la configuración de cortafuegos en Linux, especialmente en distribuciones Ubuntu.</p>
+    <p>Su principal objetivo es permitir que los administradores puedan gestionar las reglas del cortafuegos mediante comandos sencillos, sin tener que escribir directamente las complejas instrucciones de iptables.</p>
+    <p>UFW actúa como una interfaz de administración del cortafuegos de Linux. En lugar de definir manualmente todas las reglas de bajo nivel, el administrador utiliza órdenes como <code>ufw allow</code> o <code>ufw deny</code>.</p>
+    <p>Por ejemplo, para permitir conexiones al puerto 80:</p>
+    <pre><code># Con iptables
+sudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT
+
+# Con UFW
+sudo ufw allow 80/tcp</code></pre>
+    <p>Ambos comandos permiten conexiones TCP entrantes al puerto 80, pero UFW utiliza una sintaxis más sencilla.</p>
+    <p>UFW administra las reglas del sistema de filtrado de Linux y, dependiendo de la distribución y su configuración, puede utilizar el backend iptables o una implementación compatible con nftables.</p>
+
+    <h4>Configuración básica</h4>
+    <p>En primer lugar, es necesario instalar UFW si no está disponible en el sistema:</p>
+    <pre><code>sudo apt update
+sudo apt install ufw</code></pre>
+
+    <p>Una vez instalado, podemos comprobar su estado:</p>
+    <pre><code>sudo ufw status</code></pre>
+    <p>Por defecto, UFW suele estar desactivado inicialmente. Antes de activarlo, conviene establecer las políticas y permitir los servicios que necesitamos.</p>
+    <p><strong>1. Establecer las políticas predeterminadas.</strong></p>
+    <pre><code># Denegar las conexiones entrantes
+sudo ufw default deny incoming
+
+# Permitir las conexiones salientes
+sudo ufw default allow outgoing</code></pre>
+
+    <p>Estas políticas establecen el comportamiento general del cortafuegos:</p>
+    <ul>
+      <li>Las conexiones entrantes se deniegan por defecto, salvo que exista una regla que las permita.</li>
+      <li>Las conexiones salientes se permiten por defecto.</li>
+    </ul>
+    <p><strong>2. Permitir los servicios necesarios.</strong></p>
+    <pre><code># Permitir conexiones SSH
+sudo ufw allow 22/tcp
+
+# Permitir conexiones HTTP
+sudo ufw allow 80/tcp
+
+# Permitir conexiones HTTPS
+sudo ufw allow 443/tcp</code></pre>
+    <p><strong>3. Activar el cortafuegos.</strong></p>
+    <pre><code>sudo ufw enable</code></pre>
+    <p><strong>4. Consultar el estado y las reglas.</strong></p>
+    <pre><code># Consultar el estado
+sudo ufw status
+
+# Consultar información detallada
+sudo ufw status verbose
+
+# Mostrar las reglas numeradas
+sudo ufw status numbered</code></pre>
+    <p><strong>5. Desactivar el cortafuegos.</strong></p>
+    <pre><code>sudo ufw disable</code></pre>
+    <div class="alert">       <strong>Precaución:</strong> si se administra el servidor mediante SSH, hay que permitir primero el puerto SSH y comprobar que la regla está aplicada antes de activar UFW. De lo contrario, se podría perder el acceso remoto.     </div>
+
+    <h4>Ejemplos prácticos</h4>
+    <p><strong>1. Permitir conexiones a un puerto.</strong></p>
+    <pre><code># Permitir conexiones HTTP
+sudo ufw allow 80/tcp
+
+# Permitir conexiones DNS mediante UDP
+sudo ufw allow 53/udp</code></pre>
+    <p><strong>2. Denegar conexiones a un puerto.</strong></p>
+    <pre><code># Bloquear conexiones Telnet
+sudo ufw deny 23/tcp</code></pre>
+    <p><strong>3. Permitir conexiones desde una IP concreta.</strong></p>
+    <pre><code>sudo ufw allow from 192.168.1.50</code></pre>
+    <p>Esta regla permite las conexiones procedentes de la dirección IP 192.168.1.50.</p>
+    <p>También podemos limitar el acceso a un servicio concreto:</p>
+    <pre><code>sudo ufw allow from 192.168.1.50 to any port 22 proto tcp</code></pre>
+    <p>En este caso, solamente se permite el acceso SSH desde esa dirección IP.</p>
+    <p><strong>4. Denegar conexiones procedentes de una IP.</strong></p>
+    <pre><code>sudo ufw deny from 192.168.1.60</code></pre>
+    <p>Bloquea las conexiones procedentes de la dirección IP indicada.</p>
+    <p><strong>5. Configurar reglas de salida.</strong></p>
+    <pre><code># Permitir conexiones salientes al puerto 443
+sudo ufw allow out 443/tcp
+
+# Denegar conexiones salientes al puerto 25
+sudo ufw deny out 25/tcp</code></pre>
+    <p>Estas reglas controlan las conexiones que inicia el propio servidor hacia otros equipos.</p>
+    <p><strong>6. Activar el registro de eventos (logs).</strong></p>
+    <pre><code># Activar los logs
+sudo ufw logging on
+
+# Establecer un nivel de registro
+sudo ufw logging high
+
+# Desactivar los logs
+sudo ufw logging off</code></pre>
+    <p>Los registros permiten consultar información sobre la actividad del cortafuegos y detectar posibles intentos de acceso no autorizado.</p>
+    <p><strong>7. Eliminar una regla.</strong></p>
+    <pre><code># Eliminar una regla concreta
+sudo ufw delete allow 80/tcp
+
+# Consultar las reglas numeradas
+sudo ufw status numbered
+
+# Eliminar una regla por su número
+sudo ufw delete 2</code></pre>
+    <p>La eliminación por número permite seleccionar una regla concreta de la lista mostrada por UFW.</p>
+
+    <h4>Resumen: iptables frente a UFW</h4>
+    <table>
+      <tr>        <th>Característica</th>        <th>iptables</th>        <th>UFW</th>      </tr>
+      <tr>        <td>Tipo de herramienta</td>        <td>Herramienta de administración de reglas de Netfilter.</td>        <td>Interfaz simplificada para administrar el cortafuegos.</td>      </tr>
+      <tr>        <td>Configuración</td>        <td>Mediante reglas detalladas desde la terminal.</td>        <td>Mediante comandos sencillos.</td>      </tr>
+      <tr>        <td>Complejidad</td>        <td>Mayor.</td>        <td>Menor.</td>      </tr>
+      <tr>        <td>Control</td>        <td>Permite configurar reglas y opciones avanzadas.</td>        <td>Facilita las configuraciones habituales.</td>      </tr>
+      <tr>        <td>Uso habitual</td>        <td>Administración detallada del filtrado de paquetes.</td>        <td>Configuración sencilla de cortafuegos en equipos Linux.</td>      </tr>
+    </table>
+    <p>En conclusión, <strong>iptables</strong> permite configurar el filtrado de paquetes con un elevado nivel de detalle, mientras que <strong>UFW</strong> facilita la administración de las reglas habituales mediante una interfaz más sencilla. La elección depende de las necesidades del sistema y del nivel de control que se requiera.</p>
+
+  </section>
+
+
+
+
+
 
 
 
@@ -742,18 +1060,39 @@ sudo ufw enable</code></pre>
 </section>   -->
         
 
+  <section id="altres-recursos">
+     <hr><h2 id="quizz_title">Comprueba tu progreso...</h2>
+    <div id="progress-container">
+    <div id="progress-bar"></div>  </div>
+    <!-- <div id="percentatge-text">0%</div>  -->
 
-    </main>
+    <div class="quiz-container">
+        <h4 id="pregunta-text"></h4>
+        <div id="options-container" class="options">
+        </div>
 
-    <footer>
-      <p style="font-family: 'CCSymbols', sans-serif; font-size:larger;" >
-        Llicència: &#x1F16D; &#x1F16F; &#x1F10E; &#x1F10F; - UD4 - Firewall
-      </p>
-    </footer>
-  </div>
+        <p id="feedback"></p>
+        <button id="btn-pista"  onclick="mostrarPista()">🕵️‍♂️ Quieres una pista??</button>
+        <button id="btn-seguent" onclick="seguentPregunta()">      ➕ Siguiente pregunta </button>
+        <button id="btn-reiniciar"  onclick="carregarPreguntes('RA4','d')">🔁 Reiniciar</button>
+        <p id="pista"></p>
+         
+  </section>
 
- 
+</main>
 
-  <script src="scriptsunitats.js"></script>
+<footer>
+   <p style="font-family: 'CCSymbols', sans-serif; font-size:larger;" >
+    Llicència: &#x1F16D; &#x1F16F; &#x1F10E; &#x1F10F; - UD4 - Firewall
+   </p>
+  </footer>
+</div>
+
+<script src="scriptsunitats.js"></script>
+<script>
+      // Executar en carregar la pàgina
+      window.onload = carregarPreguntes('RA4__1');
+</script> 
+
 </body>
 </html>

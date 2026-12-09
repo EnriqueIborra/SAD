@@ -94,7 +94,7 @@ let bancDePreguntes = [];
 let preguntesBarrejades = [];
 let indexPreguntaActual = 0;
 let puntuacio = 0;
-
+let mostranumpreg = null;
 // Estes variables faciliten canviar l'idioma dels texts. També s'ha de modificar els .html
 let titoltest=">> Comprueba tu progreso..."
 let missatgeError = "El test no está disponible";
@@ -106,6 +106,7 @@ let missatgeResultat3_2 = "💪 Continua practicando!";
 let textbotopista =" 🕵️‍♂️ Quieres una pista??";
 let textbotoseg =" ➕ Siguiente pregunta";
 let textbotoreini =" 🔁 Reiniciar";
+let nohaytest = "Aun no hay test habilitado 😢";
 
 function barrejar(array) {
     for (let i = array.length - 1; i > 0; i--) {
@@ -119,6 +120,7 @@ function actualitzarProgres() {
         (indexPreguntaActual / preguntesBarrejades.length) * 100;
     document.getElementById('progress-bar').style.width =
         percentatge + "%";
+    document.getElementById('progress-bar').textContent = Math.round(percentatge) + "%";          
 }
 
 function actualitzarPercentatge() {
@@ -130,16 +132,26 @@ function actualitzarPercentatge() {
 }
 
 
-function carregarPreguntes(RA) {
+function carregarPreguntes(RA, ca=null, mostra=null) {
     document.getElementById('quizz_title').innerText = titoltest;
     document.getElementById('btn-pista').innerText = textbotopista;
     document.getElementById('btn-seguent').innerText = textbotoseg;
     document.getElementById('btn-reiniciar').innerText = textbotoreini;
-    
+    document.getElementById('feedback').innerHTML = "";
+    document.getElementById('btn-seguent').disabled = true;
+
     fetch('preguntes/preguntesSAD_' + RA + '.json')
         .then(res => res.json())
         .then(data => {
             bancDePreguntes = data;
+
+            // Filtrar per CE si s'ha indicat
+            if (ca !== null) {
+                bancDePreguntes = bancDePreguntes.filter(p => p.CE === ca);
+            }
+            if (mostra !== null) {
+            mostranumpreg = 1;
+            }
             preguntesBarrejades = [...bancDePreguntes];
             barrejar(preguntesBarrejades);
             puntuacio = 0;
@@ -148,9 +160,9 @@ function carregarPreguntes(RA) {
         })
         .catch(err => {
             console.error(err);
-            document.getElementById('pregunta-text').innerText = missatgeError;
+            document.getElementById('pregunta-text').innerText = nohaytest;
+            document.getElementById('btn-seguent').disabled = true;    
         });
-        //document.getElementById('percentatge-text').innerText = "0%";
 
 }
 
@@ -203,6 +215,10 @@ function mostrarPregunta() {
     document.getElementById('pista').textContent = "";
     document.getElementById('btn-seguent').disabled = true;
     actualitzarProgres();
+    if (mostranumpreg !== null) {
+        document.getElementById('percentatge-text').innerText = (indexPreguntaActual+1) +"/"+ 
+            preguntesBarrejades.length + "::" + pregunta.CE + "::" + pregunta["titol-curt"]  ;
+    }      
 
 }
 
