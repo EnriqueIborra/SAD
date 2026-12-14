@@ -7,7 +7,7 @@
     font-display: swap;
     unicode-range: U+00A9, U+229C, U+1F10D-1F10F, U+1F16D-1F16F;
   }
-
+ 
   :root {
     --bg-color: #f4f6f8;
     --text-color: #333;
@@ -167,11 +167,16 @@
   }
   body.dark-mode .theme-toggle::before {
     transform: translateX(24px);
-    background: #fff;
+    background: #a5a5a5;
   }
   .hgi-sun-01 {
       transform: translateX(-24px);
   }
+  body.dark-mode .hgi-moon-02 {
+    transform: translateX(5px);
+}
+
+
 
   /*menu hamburguesa*/
   .hamburger {
@@ -365,6 +370,17 @@ button:hover {
     height: 20px;
     width: 0%;
     background: #007bff;   /*#007bff;*/
+    transition: width 0.3s ease;
+}
+#progress-bar {
+    height: 100%;
+    background-color: #4CAF50;
+    color: white;
+    text-align: center;
+    line-height: 20px;
+    font-weight: bold;
+    font-size: 12px;
+    white-space: nowrap;
     transition: width 0.3s ease;
 }
 
